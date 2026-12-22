@@ -42,7 +42,7 @@ function createCafeService({ repository, mailer }) {
 
     const card = await repository.findCard(email);
     const newBalance = (card ? card.balanceCents : 0) + amount * 100;
-    if (newBalance >= MAX_BALANCE_CENTS) {
+    if (newBalance > MAX_BALANCE_CENTS) {
       throw new CafeError(409, 'Plafond du solde dépassé');
     }
 
