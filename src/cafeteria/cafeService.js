@@ -36,7 +36,7 @@ function normalizeEmail(email) {
 function createCafeService({ repository, mailer }) {
   async function topUp({ email: rawEmail, amount }) {
     const email = normalizeEmail(rawEmail);
-    if (!Number.isInteger(amount) || amount <= MIN_TOPUP || amount > MAX_TOPUP) {
+    if (!Number.isInteger(amount) || amount < MIN_TOPUP || amount > MAX_TOPUP) {
       throw new CafeError(400, 'Montant invalide');
     }
 
