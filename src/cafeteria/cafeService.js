@@ -23,7 +23,7 @@ const { receiptText } = require('../domain/format');
 const MIN_TOPUP = 5;
 const MAX_TOPUP = 20;
 const MAX_BALANCE_CENTS = 50 * 100;
-const MAX_ARTICLES = 6;
+const MAX_ARTICLES = 5;
 const PROMO_CODE = 'ETU10';
 
 function normalizeEmail(email) {
