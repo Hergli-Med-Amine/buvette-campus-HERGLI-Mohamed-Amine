@@ -75,7 +75,7 @@ async function order() {
   });
   const body = await response.json();
   if (!response.ok) {
-    showMessage('Une erreur est survenue', 'error');
+    showMessage(body.error, 'error');
     return;
   }
   showMessage(`Commande ${body.id} confirmée, total ${money(body.total)}`, 'ok');
