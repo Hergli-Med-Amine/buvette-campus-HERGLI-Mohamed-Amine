@@ -117,7 +117,7 @@ function createPgCafeRepository(pool) {
 
   async function listOrdersByCard(email) {
     const { rows } = await pool.query(
-      `SELECT id, (total * 100)::int AS "totalCents", status FROM orders WHERE card_email = $1 ORDER BY id ASC`,
+      `SELECT id, (total * 100)::int AS "totalCents", status FROM orders WHERE card_email = $1 ORDER BY id DESC`,
       [email],
     );
     return rows;
