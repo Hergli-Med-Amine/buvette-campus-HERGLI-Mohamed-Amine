@@ -54,7 +54,7 @@ function createCafeService({ repository, mailer }) {
     const email = normalizeEmail(rawEmail);
     const card = await repository.findCard(email);
     if (!card) {
-      throw new CafeError(400, 'Carte inconnue');
+      throw new CafeError(404, 'Carte inconnue');
     }
     return card;
   }
