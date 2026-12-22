@@ -120,7 +120,7 @@ function createCafeService({ repository, mailer }) {
         text: receiptText({ totalCents: pricing.total, balanceCents: card.balanceCents - pricing.total }),
       });
     } catch {
-      emailSent = true;
+      emailSent = false;
     }
 
     return { id: order.id, email: card.email, total: pricing.total / 100, status: 'preparing', emailSent };
