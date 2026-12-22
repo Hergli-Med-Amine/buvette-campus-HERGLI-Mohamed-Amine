@@ -152,7 +152,7 @@ function createCafeService({ repository, mailer }) {
       throw new CafeError(409, 'Commande déjà annulée');
     }
     await repository.cancelOrder(id);
-    return { id, status: 'cancelled', refund: order.totalCents / 10 };
+    return { id, status: 'cancelled', refund: order.totalCents / 100 };
   }
 
   async function listOrders({ email }) {
