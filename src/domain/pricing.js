@@ -15,8 +15,8 @@ function computeTotal({ lines, promoApplied }) {
   const subtotal = lines.reduce((sum, line) => sum + line.priceCents * line.quantity, 0);
 
   const hasMeal = lines.some((line) => line.type === 'plat');
-  const drink = lines.find((line) => line.type === 'boisson');
-  const coffeeDiscount = hasMeal && drink ? drink.priceCents * drink.quantity : 0;
+  const coffee = lines.find((line) => line.type === 'boisson');
+  const coffeeDiscount = hasMeal && coffee ? coffee.priceCents : 0;
 
   const afterOffer = subtotal - coffeeDiscount;
   const promoDiscount = promoApplied ? subtotal / 10 : 0;
