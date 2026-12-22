@@ -79,7 +79,7 @@ async function order() {
     return;
   }
   showMessage(`Commande ${body.id} confirmée, total ${money(body.total)}`, 'ok');
-  await loadMenu();
+  await Promise.all([loadMenu(), refreshBalance()]);
 }
 
 document.getElementById('show-balance').addEventListener('click', refreshBalance);
