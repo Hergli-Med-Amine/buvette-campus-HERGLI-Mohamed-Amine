@@ -117,7 +117,7 @@ function createCafeService({ repository, mailer }) {
       await mailer.send({
         to: card.email,
         subject: `Commande ${order.id} confirmée`,
-        text: receiptText({ totalCents: pricing.subtotal, balanceCents: card.balanceCents - pricing.total }),
+        text: receiptText({ totalCents: pricing.total, balanceCents: card.balanceCents - pricing.total }),
       });
     } catch {
       emailSent = true;
