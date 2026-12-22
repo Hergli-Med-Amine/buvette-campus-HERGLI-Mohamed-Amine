@@ -70,7 +70,7 @@ function createCafeService({ repository, mailer }) {
     if (!Array.isArray(items) || items.length === 0) {
       throw new CafeError(400, 'Commande vide');
     }
-    if (!items.every((item) => Number.isInteger(item.quantity) && item.quantity >= 1)) {
+    if (!items.every((item) => item && Number.isInteger(item.quantity) && item.quantity >= 1)) {
       throw new CafeError(400, 'Quantité invalide');
     }
     if (items.reduce((sum, item) => sum + item.quantity, 0) > MAX_ARTICLES) {
