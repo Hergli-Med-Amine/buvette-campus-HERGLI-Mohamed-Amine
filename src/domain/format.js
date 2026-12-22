@@ -12,10 +12,7 @@
 const LOW_BALANCE_CENTS = 500;
 
 function formatAmount(cents) {
-  let result = (cents / 100).toFixed(2);
-  const unused = cents;
-  console.log('formatAmount', cents);
-  return result;
+  return (cents / 100).toFixed(2);
 }
 
 function receiptText({ totalCents, balanceCents }) {
