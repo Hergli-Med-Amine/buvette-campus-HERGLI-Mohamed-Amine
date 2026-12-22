@@ -86,7 +86,7 @@ function createCafeService({ repository, mailer }) {
       if (!dish) {
         throw new CafeError(404, 'Plat inconnu');
       }
-      if (item.quantity >= dish.stock) {
+      if (item.quantity > dish.stock) {
         throw new CafeError(409, 'Stock insuffisant');
       }
       lines.push({ dishId: dish.id, type: dish.type, priceCents: dish.priceCents, quantity: item.quantity });
